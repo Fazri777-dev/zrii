@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata Fazri Setiansyah</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    :root{
+      --bg1: #0f0722;
+      --bg2: #111827;
+      --accent1: #7c5cff;
+      --accent2: #4fd1c5;
+      --muted: #b6c2cf;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      color:#e6eef8;
+      background: linear-gradient(120deg,var(--bg1), #0a1b2b 40%, #071028);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+
+    .bg-overlay{
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(600px 300px at 10% 20%, rgba(124,92,255,0.14), transparent 12%),
+        radial-gradient(500px 250px at 85% 30%, rgba(79,209,197,0.08), transparent 12%);
+      animation: floatBg 10s linear infinite alternate;
+      filter: blur(18px);
+    }
+    @keyframes floatBg{
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-30px) scale(1.03); }
+    }
+
+    .container{
+      position:relative;
+      z-index:1;
+      max-width:1100px;
+      margin:0 auto;
+      padding:40px 20px 120px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:30px;
+      align-items:center;
+      padding:36px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .left h1{
+      font-size:34px;
+      margin:0 0 8px;
+      color: var(--accent1);
+      letter-spacing: -0.5px;
+    }
+    .left h1 span{ color:#fff; display:inline-block; margin-left:6px; font-weight:700 }
+
+    .subtitle{
+      font-size:18px;
+      color:var(--muted);
+      margin-bottom:16px;
+      min-height:28px;
+    }
+
+    .desc{
+      color:#c9d6e3;
+      line-height:1.6;
+      margin-bottom:18px;
+    }
+
+    .cta {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      transition:transform .18s ease, box-shadow .18s ease;
+      cursor:pointer;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--accent1), #a19bff);
+      color:#07102a;
+      box-shadow: 0 6px 20px rgba(124,92,255,0.14);
+      border:none;
+    }
+    .btn-ghost{
+      background: transparent;
+      color:var(--accent1);
+      border:1px solid rgba(124,92,255,0.12);
+    }
+    .btn:hover{ transform:translateY(-3px) }
+
+    .profile-card{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+      padding:18px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .photo{
+      width:170px;
+      height:170px;
+      border-radius:50%;
+      background: url('https://i.ibb.co.com/vvMhKdTh/IMG-20250812-202628.jpg') center/cover no-repeat;
+      box-shadow: 0 12px 40px rgba(9,10,25,0.7), inset 0 0 40px rgba(124,92,255,0.06);
+      border: 3px solid rgba(124,92,255,0.18);
+    }
+    .small{
+      color:var(--muted); font-size:14px;
+    }
+
+    .stats{
+      display:flex; gap:16px; margin-top:22px; flex-wrap:wrap;
+      justify-content:flex-start;
+    }
+    .stat{
+      min-width:130px;
+      padding:14px 16px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 20px rgba(2,6,23,0.4);
+      text-align:center;
+    }
+    .stat .num{ font-size:22px; font-weight:700; color:#bfe9ff }
+    .stat .lbl{ font-size:13px; color:var(--muted) }
+
+    section.long{
+      margin-top:32px;
+      padding:28px;
+      border-radius:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border:1px solid rgba(255,255,255,0.025);
+    }
+    section.long h3{ color: var(--accent1); margin-bottom:12px }
+    .grid-3{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px }
+    .panel{
+      padding:16px; border-radius:10px;
+      background: rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    footer{
+      text-align:center;
+      margin-top:30px;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    @media (max-width:920px){
+      .hero{ grid-template-columns: 1fr; padding:22px }
+      .profile-card{ order:-1; margin-bottom:8px }
+      .container{ padding:24px 16px 120px }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Logo diganti jadi foto -->
+  <div class="FZ" aria-hidden="fz"></div>
+
+  <div class="container">
+    <header class="hero" id="home">
+      <div class="left">
+        <h1><span>Hello, i'm </span> zrifazzz</h1>
+        <div class="subtitle" id="typed-subtitle" aria-live="polite"></div>
+
+        <p class="desc">
+          Saya seorang siswa yang baru mempelajari ilmu pemrograman dan bercita-cita menjadi <strong>Engineer</strong>.
+          Fokus belajar: HTML, CSS, JavaScript, dasar-dasar jaringan & problem solving. Selalu ingin coba hal hal baru
+        </p>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">Lihat Project</a>
+          <a class="btn btn-ghost" href="https://instagram.com/zrifazzz" target="_blank">@zrifazzz</a>
+          <a class="btn btn-ghost" href="https://wa.me/6281213743253" target="_blank">081213743253</a>
+        </div>
+
+        <div class="stats" style="margin-top:22px;">
+          <div class="stat">
+            <div class="num" data-target="4">0</div>
+            <div class="lbl">Project Sederhana</div>
+          </div>
+          <div class="stat">
+            <div class="num" data-target="0">0</div>
+            <div class="lbl">Sertifikat</div>
+          </div>
+          <div class="stat">
+            <div class="num" data-target="1">0</div>
+            <div class="lbl">Tahun Belajar</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Foto dan kontak">
+        <div class="photo" role="img" aria-label="Foto profil Fazri"></div>
+        <div style="text-align:center">
+          <div style="font-weight:700">Fazri Setiansyah</div>
+          <div class="small">Calon Engineer • Pelajar</div>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Projects -->
+    <section class="long" id="projects">
+      <h3>Projects & Eksperimen</h3>
+      <div class="grid-3">
+        <div class="panel">
+          <strong>Mini Website Portfolio</strong>
+          <p class="small" style="color:var(--muted)">Membuat halaman profil seperti ini menggunakan HTML/CSS/JS.</p>
+          <p>Fitur: responsive, animasi sederhana, tombol kontak.</p>
+        </div>
+        <div class="panel">
+          <strong>Kalkulator Diskon</strong>
+          <p class="small" style="color:var(--muted)">Web sederhana untuk menghitung diskon & total harga.</p>
+        </div>
+        <div class="panel">
+          <strong>To-Do List</strong>
+          <p class="small" style="color:var(--muted)">Aplikasi catatan tugas sederhana dengan localStorage.</p>
+        </div>
+        <div class="panel">
+          <strong>Praktek Jaringan</strong>
+          <p class="small" style="color:var(--muted)">Belajar dasar TCP/IP, topologi, dan perintah jaringan.</p>
+        </div>
+        <div class="panel">
+          <strong>Eksperimen JavaScript</strong>
+          <p class="small" style="color:var(--muted)">DOM, event, manipulasi isi halaman, dan animasi kecil.</p>
+        </div>
+        <div class="panel">
+          <strong>Belajar Git & GitHub</strong>
+          <p class="small" style="color:var(--muted)">Menaruh project di GitHub Pages untuk publikasi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="long" id="skills" style="margin-top:18px;">
+      <h3>Keterampilan & Minat</h3>
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="panel"><strong>HTML & CSS</strong><p class="small">Dasar layout, responsive, styling.</p></div>
+        <div class="panel"><strong>JavaScript</strong><p class="small">DOM, event, fungsi dasar.</p></div>
+        <div class="panel"><strong>Problem Solving</strong><p class="small">Latihan logika & soal algoritma.</p></div>
+      </div>
+    </section>
+
+    <section class="long" id="contact" style="margin-top:18px;">
+      <h3>Kontak</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
+        <div class="panel" style="flex:1;min-width:200px;">
+          <strong>Instagram</strong>
+          <p class="small"><a href="https://instagram.com/zrifazzz" target="_blank" style="color:var(--accent1)">@zrifazzz</a></p>
+        </div>
+        <div class="panel" style="flex:1;min-width:200px;">
+          <strong>WhatsApp</strong>
+          <p class="small"><a href="https://wa.me/6281213743253" target="_blank" style="color:var(--accent1)">081213743253</a></p>
+        </div>
+      </div>
+      <p style="margin-top:12px;color:var(--muted)">Mau kolaborasi atau tanya-tanya? Klik tombol WhatsApp di atas.</p>
+    </section>
+
+    <footer>
+      &copy; 2025 Fazri Setiansyah
+    </footer>
+  </div>
+</div>
+
+<!-- Script -->
+<script>
+  // Typing subtitle effect
+  (function(){
+    const el = document.getElementById('typed-subtitle');
+    const phrases = [
+      'halo guys gue Fazri',
+      'gue seorang siswa • dan baru belajar pemrograman',
+      'Belajar HTML • CSS • JavaScript',
+      'Cita-cita: Engineer',
+      'Mencoba hal hal baru tiap hari'
+    ];
+    let pIndex = 0, ch = 0, forward = true;
+    const speed = 60;
+    function tick(){
+      const current = phrases[pIndex];
+      if(forward){
+        ch++;
+        if(ch > current.length){ forward=false; setTimeout(tick, 900); return; }
+      } else {
+        ch--;
+        if(ch < 0){ forward=true; pIndex=(pIndex+1)%phrases.length; setTimeout(tick,200); return; }
+      }
+      el.textContent = current.slice(0,ch) + (forward? '|' : '');
+      setTimeout(tick, speed);
+    }
+    tick();
+  })();
+
+  // Counter animation
+  (function(){
+    const nums = document.querySelectorAll('.num');
+    const opts = {root: null, threshold: 0.5};
+    const runCount = (el) => {
+      const target = +el.dataset.target || 0;
+      const duration = 1200;
+      let start = 0;
+      const step = (ts) => {
+        if(!start) start = ts;
+        const progress = Math.min((ts-start)/duration, 1);
+        el.textContent = Math.floor(progress * target);
+        if(progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + (target>999? '+' : '');
+      }
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries, self) => {
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          runCount(e.target);
+          self.unobserve(e.target);
+        }
+      });
+    }, opts);
+    nums.forEach(n => io.observe(n));
+  })();
+
+  // Reveal on scroll
+  (function(){
+    const targets = document.querySelectorAll('.panel, .stat');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.style.transform = 'translateY(0)';
+          ent.target.style.opacity = '1';
+          ent.target.style.transition = 'all .6s cubic-bezier(.2,.8,.2,1)';
+          io.unobserve(ent.target);
+        }
+      });
+    }, {threshold:0.15});
+    targets.forEach(t=>{
+      t.style.opacity = '0';
+      t.style.transform = 'translateY(12px)';
+      io.observe(t);
+    });
+  })();
+
+  // Smooth scroll
+  (function(){
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  })();
+
+  // Reduce motion
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion)').matches){
+      document.getElementById('typed-subtitle').textContent = 'Siswa • Pemrogram Pemula';
+    }
+  })();
+</script>
+</body>
+</html>
